@@ -1,4 +1,4 @@
-"""Local read-only advisory lookup. Feed URLs never include a user's query."""
+﻿"""Local read-only advisory lookup. Feed URLs never include a user's query."""
 import csv
 import gzip
 import io

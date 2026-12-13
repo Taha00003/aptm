@@ -1,4 +1,4 @@
-"""Run one fixed defensive operation in an unprivileged Kali process."""
+﻿"""Run one fixed defensive operation in an unprivileged Kali process."""
 import collections
 import json
 import os

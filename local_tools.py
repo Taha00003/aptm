@@ -1,4 +1,4 @@
-"""Bounded local tasks. The model can only select from pre-authorized names."""
+﻿"""Bounded local tasks. The model can only select from pre-authorized names."""
 import json
 import re
 import secrets

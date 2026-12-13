@@ -1,4 +1,4 @@
-# APTM
+﻿# APTM
 
 Run `python dashboard.py` from this directory, then open http://127.0.0.1:997/.
 The local server uses Python 3.13, the Python standard library and Ollama with
