@@ -22,7 +22,7 @@ class InventoryTests(unittest.TestCase):
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_local_prompt(self, output, opener):
         client = opener.return_value
-        client.open.return_value = io.BytesIO(b'{"response":"Example explanation"}')
+        client.open.return_value = io.BytesIO(br'{"response":"[\"Example explanation\",\"Backup\"]"}')
         aptm.main()
         request = client.open.call_args.args[0]
         self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/generate")

@@ -41,17 +41,19 @@ class NoRedirect(HTTPRedirectHandler):
 def explain(keys):
     # Only built-in control names and guidance reach the local model.
     prompt = ("Write one short plain English sentence per item explaining why "
-              "this precaution matters. No commands or speculation.\n" +
-              "\n".join(RULES[k] for k in keys))
+              "this precaution matters. Return only a JSON array of strings in order.\n" +
+              "\n".join(RULES[k] for k in keys) + "\n/no_think")
+    schema = dict(type="array", items=dict(type="string"), minItems=len(keys), maxItems=len(keys))
     data = json.dumps(dict(model=MODEL, prompt=prompt, stream=False, think=False,
-                           options=dict(num_ctx=2048, num_predict=180, temperature=0))).encode()
+                           format=schema, options=dict(num_ctx=2048, num_predict=140, temperature=0))).encode()
     request = Request("http://127.0.0.1:11434/api/generate", data,
                       {"Content-Type": "application/json"})
     with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=120) as reply:
-        answer = json.load(reply)["response"].strip()
-        if not answer:
-            raise ValueError("Empty response")
-        return answer
+        answer = json.loads(json.load(reply)["response"])
+        if (not isinstance(answer, list) or len(answer) != len(keys)
+                or not all(isinstance(s, str) and s.strip() and s.isprintable() for s in answer)):
+            raise ValueError("Invalid response")
+        return "\n".join(f"{key}: {s}" for key, s in zip(keys, answer))
 
 
 def main():
