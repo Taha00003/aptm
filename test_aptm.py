@@ -18,15 +18,16 @@ class InventoryTests(unittest.TestCase):
                 aptm.assess(rows)
 
     @patch("aptm.build_opener")
-    @patch("sys.argv", ["aptm", "demo.json", "--ai"])
+    @patch("sys.argv", ["aptm", "inventory.json", "--ai"])
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_local_prompt(self, output, opener):
         client = opener.return_value
         client.open.return_value = io.BytesIO(br'{"response":"[\"Example explanation\",\"Backup\"]"}')
-        aptm.main()
+        with patch("pathlib.Path.read_text", return_value='[{"device":"private-name","updates_enabled":false,"backup_verified":false}]'):
+            aptm.main()
         request = client.open.call_args.args[0]
         self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/generate")
-        self.assertNotIn(b"demo-router", request.data)
+        self.assertNotIn(b"private-name", request.data)
         self.assertNotIn(b"MFA", request.data)
         self.assertIn(b"patch schedule", request.data)
         self.assertIn("Example explanation", output.getvalue())

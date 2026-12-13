@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security overview · APTM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fafafa;background:#080808;font:15px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:10px}button:hover{color:white;background:#202020}svg{width:19px;height:19px;flex:none}header{border-bottom:1px solid #252525}main,.bar{width:min(1140px,90%);margin:auto}.bar,.flex,.row,.title,.tools,nav,.logo,.badge{display:flex;align-items:center}.bar{height:76px;gap:56px}.logo{gap:11px;font-size:20px;letter-spacing:1px;font-weight:650}.logo svg{width:32px;height:32px}nav{gap:30px;height:100%}nav button{height:100%;border-bottom:2px solid transparent;color:#999;font-size:14px}nav button:hover{background:none}nav .active{color:white;border-color:white}.tools{margin-left:auto;gap:22px}.badge{gap:9px;color:#ccc;font-size:13px;border:1px solid #333;border-radius:20px;padding:5px 13px}.badge:before{content:'';width:6px;height:6px;background:#ddd;border-radius:50%}.tools button{color:#aaa;border-radius:50%;width:30px;height:30px}.title,.flex{justify-content:space-between}.title{margin:44px 0 26px;gap:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.3px;font-weight:600}p,small,footer{color:#a7a7a7}small,footer{font-size:13px}h1+p{margin-top:4px}.btn{border:1px solid #363636;background:#131313;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:500;white-space:nowrap}.btn svg{width:16px}.white,.white:hover{background:white;color:#101010;border:0;font-weight:600;padding:12px 19px}.white:hover{background:#ddd}.panel,dialog{background:#101010;border:1px solid #2b2b2b;border-radius:17px;overflow:hidden}.hero{position:relative;background:#0e0e0e;padding:37px 40px;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.label{display:flex;gap:9px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:#c5c5c5;font-weight:600}.hero h2{font-size:clamp(28px,3.3vw,42px);line-height:1.2;letter-spacing:-1.6px;margin:17px 0 9px;font-weight:550}.hero p{margin-bottom:26px;color:#bbb}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:22px}.flex{gap:10px;padding:22px 26px}h3{font-size:19px;font-weight:600;letter-spacing:-.4px}.link{font-size:13px;color:#bbb;gap:5px}.link svg{width:15px}.row{width:100%;border-top:1px solid #262626;text-align:left;justify-content:start;padding:22px 26px;gap:16px;min-height:98px}.row>svg{margin-left:auto;color:#999;width:16px}.icon{width:44px;height:44px;border-radius:12px;background:#1d1d1d;border:1px solid #303030;display:grid;place-items:center;flex:none}.icon svg{width:22px;height:22px}.row b{font-weight:550;display:block;font-size:16px}.row small{display:block;margin-top:3px}footer{margin:24px 0 40px;display:flex;align-items:center;gap:8px}footer svg{width:15px}dialog{color:white;padding:0;width:min(480px,92%);overflow:auto}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog p{padding:0 26px 26px;color:#ccc}.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.tabs button{border-radius:8px;padding:8px 14px;background:#191919;font-size:14px}.tabs .chosen{background:#eee;color:black}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.bar{gap:26px}.hero{padding:30px}canvas{opacity:.55}.row,.flex{padding:18px}}
+@media(max-width:650px){.bar{flex-wrap:wrap;gap:0;height:auto;padding-top:16px}nav{order:3;width:100%;height:54px}.title{margin:26px 0 18px;flex-wrap:wrap}.hero{padding:24px}.hero h2{max-width:260px}.hero p{max-width:220px}canvas{opacity:.42}.row{gap:12px}.row b{font-size:15px}.title .btn{font-size:13px;padding:7px 12px}.grid{gap:16px;margin-top:16px}}
+.bar{width:94%;height:68px;gap:24px;flex-wrap:nowrap;padding:0}.tools{gap:12px}
+main{width:100%;height:calc(100dvh - 68px);display:grid;grid-template-columns:1fr clamp(355px,32vw,475px)}
+#chat{display:flex;flex-direction:column;min-height:0;min-width:0;padding:20px 6% 16px}
+#feed{overflow:auto;flex:1;display:flex;flex-direction:column;gap:22px;padding:12px 0}
+#intro{margin:auto;text-align:center;padding:15px 0 32px;width:100%}
+#intro p{margin:10px auto 28px;font-size:16px}
+#orb{position:static;width:142px;height:142px;opacity:1;margin-bottom:16px}
+#intro h1{font-size:clamp(29px,3vw,44px);font-weight:550;letter-spacing:-1.6px}
+#ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+#ideas button,.new{padding:10px 14px;border:1px solid #303030;border-radius:26px;font-size:14px;color:#ddd}
+.new{align-self:flex-start;border-radius:10px;padding:8px 14px}
+#composer{padding:14px 15px 12px 19px;background:#161616;border-radius:19px;border:1px solid #393939;max-width:820px;width:100%;margin:12px auto 0}
+#composer:focus-within{border-color:#777}
+textarea{background:none;width:100%;border:0;outline:0;font:16px/1.5 inherit;font-family:inherit;font-size:16px;resize:none;color:white}
+#composer div{display:flex;align-items:center;justify-content:space-between}
+#send{background:white;color:black;border-radius:50%;width:37px;height:37px;transform:rotate(-90deg)}
+button:disabled{opacity:.5;cursor:wait}
+#note{text-align:center;margin-top:10px;font-size:12px}
+aside{background:#101010;border-left:1px solid #272727;overflow:auto;padding:28px 6%}
+aside h2{font-size:21px;font-weight:550;letter-spacing:-.6px}
+aside .flex{padding:0 0 14px}
+#stats{margin:14px 0 28px;display:grid;grid-template-columns:repeat(3,1fr);background:#181818;border:1px solid #303030;border-radius:14px}
+#stats button{flex-direction:column;padding:17px 0;gap:3px;border-radius:12px}
+#stats b{font-size:30px;font-weight:500;line-height:1.2}
+aside .row{padding:17px 0;gap:11px;min-height:0}
+aside .row b{font-size:14px}aside .icon{width:36px;height:36px}aside .icon svg{width:18px}
+aside h3{font-size:16px}aside section{margin-top:24px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;width:100%;max-width:790px;margin:0 auto}
+.mine{width:fit-content;max-width:85%;margin-right:0;background:#222;border-radius:18px 18px 3px 18px;padding:12px 18px}
+.answer:before{content:'APTM';display:block;color:#aaa;font-weight:600;letter-spacing:1px;font-size:12px;margin-bottom:6px}
+@media(max-width:820px){main{display:block;height:auto}#chat{height:calc(100dvh - 68px);padding:12px 5%}aside{border-top:1px solid #333}#orb{width:100px;height:100px}#intro p{font-size:14px;margin-bottom:16px}#ideas button{font-size:13px;padding:8px 12px}.tools{gap:5px}.logo{font-size:17px}.badge{font-size:12px}}
+.credit{font-size:12px;letter-spacing:0;font-weight:400;color:#aaa;white-space:nowrap}@media(max-width:480px){.bar,.logo{gap:6px}.credit{font-size:10px}.badge{padding:4px 7px;font-size:11px}.logo svg{width:24px}}@media(max-width:345px){.badge{display:none}}</style>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 32 32" fill="white"><path d="M0 28 14 3h5L5 28zm9 0L21 7l11 21h-6l-5-11-3 6h4l2 5z"/></svg>APTM<small class="credit">Created by Taha</small></div><div class="tools"><span class="badge">Local tools</span><button id="help" aria-label="About APTM"></button></div></div></header>
+<main><div id="chat">
+<div style="display:flex;justify-content:space-between"><button class="new" id="reset">＋ New chat</button><button class="link" onclick="document.querySelector('aside').scrollIntoView()">Dashboard ↘</button></div>
+<div id="feed" aria-live="polite">
+<div id="intro"><canvas id="orb" width="360" height="360" aria-hidden="true"></canvas>
+<h1>What would you like to check?</h1>
+<p>Attach a file for a local check or ask about security updates.</p>
+<div id="ideas"><button>Audit Kali permissions</button><button>Latest security updates</button><button>Show results</button></div></div></div>
+<form id="composer"><textarea aria-label="Ask APTM" rows="2" placeholder="Ask APTM about your security…" maxlength="600"></textarea><div><input type="file" id="file" hidden><button type="button" class="link" id="attach" style="max-width:70%;overflow-wrap:anywhere">＋ Attach file</button><button type="button" id="clear" hidden style="display:none" aria-label="Remove file">×</button><button id="send" aria-label="Send message"></button></div></form>
+<p id="note">Files stay local · 12 MB maximum · No live capture</p></div>
+<aside>Loading dashboard…</aside></main><dialog></dialog>
+<script>
+const paths={
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .4-1 2 M12 17h.01',
+refresh:'M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5',
+shield:'M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5Z M12 8v5m0 3h.01',
+arrow:'M3 12h17m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',close:'M6 6l12 12M6 18 18 6',
+router:'M3 14h18v6H3z M6 17h.1m3 0h.1M7 6q5-4 10 0M9 9q3-2.5 6 0M12 11h.01',
+laptop:'M4 17V5h16v12M2 19h20l-2-2H4Z',
+backup:'M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0',
+lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const $=s=>document.querySelector(s), main=$('aside'),dlg=$('dialog')
+function popup(title,body){dlg.innerHTML='<div class="flex"><h3>'+title+'</h3><button aria-label="Close" onclick="dlg.close()">'+icon('close')+'</button></div>'+body;if(!dlg.open)dlg.showModal()}
+$('#help').innerHTML=icon('help')
+$('#help').onclick=()=>popup('About local tools','<p>Attach one file and describe your goal. APTM selects an allowed check. File contents stay on this computer and are not sent to the AI. Temporary copies are removed after the check.</p><p>Lynis reviews Kali file permissions only. APTM cannot access live devices or record traffic. Recent results stay in memory until the server restarts.</p>')
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+function render(){
+ main.innerHTML='<div class="flex"><h2>Dashboard</h2><button class="link" onclick="refreshTools()">Refresh</button></div><section><div class="flex"><h3>Recent checks</h3></div><div id="jobs"></div></section><section><div class="flex"><h3>Local tools</h3><small id="count"></small></div><div id="tools"></div></section>'
+ refreshTools()
+ const box=document.createElement('section')
+ box.innerHTML='<div class="flex"><h3>Security updates</h3><button class="link" id="sync">Update now '+icon('refresh')+'</button></div><small id="fresh"></small><details style="margin-top:10px;font-size:13px;color:#bbb"><summary style="cursor:pointer">Source dates and coverage</summary><div id="dates"></div><br>Advisories checked every two hours while open. Archives, MITRE and FIRST refresh daily. Repeated manual requests within two minutes use cached results. MITRE dates show the latest mitigation revision. NVD archives start in 2024.<br><br>This product uses the NVD API but is not endorsed or certified by the NVD.</details>'
+ main.insertBefore(box,main.querySelector('section'))
+ $('#sync').onclick=async()=>{
+  $('#sync').disabled=true
+  try{
+   const r=await fetch('/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+   if(!r.ok)throw Error()
+   $('#fresh').textContent='Checking public feeds…'
+   setTimeout(refreshIntel,1000)
+  }catch{$('#fresh').textContent='Could not start update.';$('#sync').disabled=false}
+ }
+ refreshIntel()
+}
+let timer
+async function refreshIntel(){
+ clearTimeout(timer)
+ if(!$('#fresh'))return
+ let delay=60000
+ try{
+  const data=await (await fetch('/intel')).json()
+  const ok=data.sources.filter(x=>!x[3]&&Date.now()/1000-x[1]<(x[0].startsWith('NVD 20')||['MITRE','FIRST EPSS'].includes(x[0])?97200:10800))
+  const checked=t=>t?new Date(t*1000).toLocaleString():'never'
+  $('#fresh').textContent=(data.busy?'Updating…':ok.length===data.expected?'Feeds checked':'Partial or stale data')+' · '+data.counts[0].toLocaleString()+' CVEs · '+ok.length+'/'+data.expected+' feeds'
+  $('#sync').disabled=data.busy
+  if(data.busy)delay=3500
+  $('#dates').replaceChildren()
+  for(const [name,time,date,error] of data.sources){
+   const line=document.createElement('div')
+   line.style.marginTop='9px'
+   line.textContent=name+' · '+(date||'unavailable')+(error?' · failed':'')+' · Last success '+checked(time)
+   $('#dates').append(line)
+  }
+ }catch{if($('#fresh'))$('#fresh').textContent='Update status unavailable'}
+ timer=setTimeout(refreshIntel,delay)
+}
+let toolTimer
+async function refreshTools(){
+ clearTimeout(toolTimer)
+ try{
+ const data=await (await fetch('/tools')).json()
+ $('#count').textContent=data.tools.filter(t=>t.ready).length+' of 6 available'
+ $('#tools').replaceChildren()
+ for (const t of data.tools){
+ const el=document.createElement('button')
+ el.className='row'
+ el.innerHTML='<span class="icon">'+icon(t.id==='lynis'?'laptop':'shield')+'</span><span><b>'+t.name+'</b><small>'+t.summary+'</small></span><small style="margin-left:auto">'+(t.ready?'Ready':t.ready===null?'…':'Offline')+'</small>'
+ el.onclick=()=>{input.value=t.id==='lynis'?'Audit Kali file permissions':'Use '+t.name+' to review this file';input.focus();if(t.id!=='lynis'&&!file.files.length)file.click()}
+ $('#tools').append(el)
+ }
+ $('#jobs').replaceChildren()
+ if(!data.jobs.length)$('#jobs').innerHTML='<small>No checks yet. Choose a tool or ask in chat.</small>'
+ for(const j of data.jobs){
+ const el=document.createElement('button')
+ el.className='row'
+ el.textContent=j.tool+' · '+j.state+' · '+new Date(j.at*1000).toLocaleTimeString()
+ el.onclick=()=>{popup(j.tool,'<p></p>');dlg.querySelector('p').textContent=j.result||'Working…'}
+ $('#jobs').append(el)
+ if(waiting.has(j.id)){
+ const m=waiting.get(j.id)
+ m.el.textContent=j.tool+' · '+(j.result||'Running locally…')
+ if(j.state!=='running'){turns.push(m.q,m.el.textContent);waiting.delete(j.id)}
+ }
+ }
+ for(const [id,m] of waiting)if(!data.jobs.some(j=>j.id===id)){m.el.textContent='The job is no longer available.';waiting.delete(id)}
+ }catch{$('#count').textContent='Connection lost'}
+ toolTimer=setTimeout(refreshTools,waiting.size?1300:9000)
+}
+const waiting=new Map(),file=$('#file')
+$('#attach').onclick=()=>file.click()
+file.onchange=()=>{
+ $('#attach').textContent=file.files[0]?.name||'＋ Attach file'
+ $('#clear').style.display=file.files.length?'inline-flex':'none'
+ $('#clear').hidden=!file.files.length
+}
+$('#clear').onclick=()=>{file.value='';file.onchange()}
+const ctx=$('#orb').getContext('2d')
+ctx.translate(180,180)
+for(let j=0;j<90;j++){
+ ctx.beginPath()
+ const a=j*Math.PI/45
+ for(let k=0;k<=240;k++){
+ const t=k*Math.PI/120,r=110+44*Math.sin(3*t+a)+9*Math.cos(5*t-a)
+ ctx.lineTo(r*Math.cos(t+a*.25),r*Math.sin(t+a*.25))
+ }
+ ctx.strokeStyle='rgba(255,255,255,'+(.34+.26*Math.cos(a))+')';ctx.lineWidth=1.35;ctx.stroke()
+}
+const input=$('textarea'),feed=$('#feed'),intro=$('#intro'),send=$('#send'),form=$('form')
+send.innerHTML=icon('arrow')
+let turns=[]
+function message(text,kind){
+ const el=document.createElement('div')
+ el.className='msg '+kind;el.textContent=text;feed.append(el);feed.scrollTop=feed.scrollHeight;return el
+}
+$('#reset').onclick=()=>{waiting.clear();$('#clear').click();turns=[];feed.replaceChildren(intro);input.value='';input.focus()}
+for(let b of document.querySelectorAll('#ideas button'))b.onclick=()=>{input.value=b.textContent;form.requestSubmit()}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const f=file.files[0]
+ const q=input.value.trim()||(f?'Review this file':'')
+ if(f&&(!f.size||f.size>12*1024*1024)){popup('Choose a different file','<p>Select a nonempty file up to 12 MB.</p>');return}
+ if(!q||send.disabled)return
+ intro.remove();message((f?f.name+' · ':'')+q,'mine');input.value=''
+ send.disabled=$('#reset').disabled=true
+ const pending=message('Thinking…','answer')
+ try{
+ const res=f?await fetch('/check',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Task':encodeURIComponent(q)},body:f}):await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([...turns.slice(-12),q])})
+ if(!res.ok)throw Error(String(res.status))
+ const data=await res.json(),answer=typeof data==='string'?data:data.answer
+ if(data.job){
+  waiting.set(data.job,{q,el:pending});pending.textContent='Selecting a tool…'
+  if(f)$('#clear').click()
+  refreshTools();return
+ }
+ pending.textContent=answer;turns.push(q,answer.slice(0,1800))
+ for(const [name,url] of data.sources||[]){
+  const a=document.createElement('a')
+  a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+  a.style.cssText='display:inline-block;margin:12px 12px 0 0;color:#ddd;font-size:13px'
+  pending.append(a)
+ }
+ }catch(error){
+ const errors={400:'The conversation was too long. Start a new chat and try again.',422:'I couldn’t finish that answer after two attempts. Try asking one question at a time.',502:'Ollama couldn’t load or run the model. Check that Qwen3 4B is available.',503:'I can’t reach Ollama. Check that it’s running.',504:'The model took too long to answer. Try again.'}
+ pending.textContent=errors[error.message]||'I lost contact with the local chat server. Please try again.'
+ if(!input.value)input.value=q}
+ finally{send.disabled=$('#reset').disabled=false;feed.scrollTop=feed.scrollHeight;input.focus()}
+}
+render()
+</script></html>
+
+

@@ -3,4 +3,6 @@ __pycache__/
 .env*
 private/
 *.json
-!demo.json
+*.pcap
+*.pcapng
+*.log

@@ -1,4 +1,0 @@
-[
-  {"device": "demo-router", "updates_enabled": false, "admin_mfa": true, "backup_verified": false},
-  {"device": "demo-laptop", "updates_enabled": true, "backup_verified": true}
-]
